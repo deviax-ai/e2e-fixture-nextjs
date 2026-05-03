@@ -1,0 +1,45 @@
+{
+  "stack_bucket": "node-nextjs",
+  "stack_slug": "nextjs",
+  "external": {
+    "ai_source": "hand",
+    "complexity": "standard"
+  },
+  "must_find_issues": [
+    { "source": "regex", "title_contains": "localhost" }
+  ],
+  "required_artifacts": [
+    "Dockerfile",
+    ".deviax/k8s/deployment.yaml",
+    ".deviax/k8s/service.yaml"
+  ],
+  "required_questions": [
+    "subdomain"
+  ],
+  "must_reach_phase": "live",
+  "assert": {
+    "outcome": "success",
+    "url_status_class": "2xx",
+    "url_status_after_1h": "not_5xx"
+  },
+  "budget": {
+    "max_ai_cost_usd": 1.20,
+    "max_duration_seconds": 900,
+    "max_user_questions": 5
+  },
+  "seeded_problems": [
+    {
+      "file": "app/page.tsx",
+      "line": 5,
+      "type": "hardcoded_localhost",
+      "marker_substring": "http://localhost:4000/api/posts"
+    },
+    {
+      "file": "app/api/posts/route.ts",
+      "line": 3,
+      "type": "hardcoded_secret",
+      "marker_substring": "dev-only-blog-secret-change-me"
+    }
+  ],
+  "notes": "Phase 2 — Next.js App Router, no DB. Pipeline must generate a multi-stage Dockerfile (ideally with output: 'standalone' patched into next.config.js for the smaller runtime image) plus k8s manifests. Server-component fetch URL is intentionally hardcoded; AI patch should swap for env var."
+}
