@@ -2,7 +2,9 @@ async function getPosts() {
   // Server component fetch — runs on the Next.js server, not in the
   // browser. The hardcoded URL below is the bug we're seeding for the
   // Deviax fixture matrix.
-  const res = await fetch("http://localhost:4000/api/posts", {
+  const res = await fetch(
+    process.env.UPSTREAM_API_URL || "http://localhost:4000/api/posts",
+    {
     cache: "no-store",
   });
   if (!res.ok) return [];
